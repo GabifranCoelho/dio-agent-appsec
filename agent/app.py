@@ -3,7 +3,6 @@ import sqlite3
 # Exemplo intencionalmente vulnerável para estudo de SQL Injection.
 # Não utilizar em aplicações reais.
 
-
 def fazer_login(usuario, senha):
     conexao = sqlite3.connect('banco_de_dados.db')
     cursor = conexao.cursor()

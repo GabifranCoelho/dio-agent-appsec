@@ -38,42 +38,27 @@ Portanto, **o armazenamento em texto puro é uma hipótese não confirmada**, e 
 
 ## 7. Proposta de correção apresentada
 
-A proposta substitui a interpolação por consulta parametrizada, consulta apenas o hash da senha, verifica a senha com Argon2, usa o gerenciador de contexto da conexão e retorna mensagens genéricas para falhas de autenticação e de banco. Ela pressupõe a existência da coluna `password_hash` e a dependência `argon2-cffi`; o cadastro também deve armazenar hashes Argon2. Se o banco atual contiver senhas em texto puro, será necessária uma migração antes de adotar essa proposta.
+A correção proposta substitui a interpolação de strings por uma consulta parametrizada do SQLite. Os marcadores `?` mantêm os valores de `usuario` e `senha` separados da instrução SQL. A proposta preserva a estrutura e a lógica original da função, sem alterar o banco ou adicionar bibliotecas.
 
 ```python
 import sqlite3
 
-from argon2 import PasswordHasher
-from argon2.exceptions import (
-    InvalidHashError,
-    VerificationError,
-    VerifyMismatchError,
-)
+def fazer_login(usuario, senha):
+    conexao = sqlite3.connect('banco_de_dados.db')
+    cursor = conexao.cursor()
 
-password_hasher = PasswordHasher()
+    query = "SELECT * FROM usuarios WHERE username = ? AND password = ?"
 
+    cursor.execute(query, (usuario, senha))
+    resultado = cursor.fetchone()
+    conexao.close()
 
-def fazer_login(usuario: str, senha: str) -> str:
-    try:
-        with sqlite3.connect("banco_de_dados.db") as conexao:
-            cursor = conexao.execute(
-                "SELECT password_hash FROM usuarios WHERE username = ?",
-                (usuario,),
-            )
-            resultado = cursor.fetchone()
-
-        if resultado is None:
-            return "Acesso Negado."
-
-        hash_senha = resultado[0]
-        password_hasher.verify(hash_senha, senha)
+    if resultado:
         return "Acesso Permitido!"
-
-    except (VerifyMismatchError, VerificationError, InvalidHashError):
+    else:
         return "Acesso Negado."
-    except sqlite3.Error:
-        # Registrar o erro em log interno, sem expor detalhes ao usuário.
-        return "Não foi possível realizar o login."
 ```
+
+Essa proposta trata especificamente a SQL Injection. A proteção das senhas com hashes apropriados, por exemplo Argon2, é uma melhoria adicional que depende da confirmação de como as senhas são armazenadas e não faz parte desta correção.
 
 **Validação pendente:** a proposta não foi aplicada nem testada. Não houve execução de payload, teste de autenticação, inspeção do banco ou confirmação de comportamento em caso de falha. A correção deve ser validada em ambiente de laboratório, sem usar dados de produção.
