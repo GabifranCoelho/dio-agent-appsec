@@ -57,8 +57,11 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Orienta uma análise básica de segurança de código ou aplicação | "Pode analisar este código do ponto de vista de segurança?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+Esta versão também inclui uma especialização introdutória em segurança de aplicações (AppSec). Veja a [documentação e os experimentos](docs/appsec/README.md).
 
 ---
 
@@ -124,7 +127,10 @@ dio-agent/
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── youcom-mcp.md        Como conectar a busca do You.com
+    └── appsec/
+        ├── README.md        Sobre a especialização em AppSec
+        └── experimentos/    Registros dos exemplos práticos
 ```
 
 ---
